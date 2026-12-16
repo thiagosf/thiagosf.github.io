@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { Project } from '../../../../types/projects'
+import projects from '../../../../data/projects.json'
 
 // Mock IntersectionObserver
 import { ProjectsSection } from '../ProjectsSection'
@@ -43,6 +44,22 @@ const mockProjects: Project[] = [
 ]
 
 describe('ProjectsSection', () => {
+  it('features Camisapedia and QueroPresente while keeping HuhuGames compact', () => {
+    const { container } = render(<ProjectsSection projects={projects} />)
+    const cards = container.querySelectorAll('.project-card')
+
+    expect(cards[0]).toHaveClass('project-featured')
+    expect(within(cards[0] as HTMLElement).getByRole('link', { name: 'Explore Camisapedia' }))
+      .toHaveAttribute('href', 'https://camisapedia.com')
+    expect(cards[1]).toHaveClass('project-featured')
+    expect(within(cards[1] as HTMLElement).getByRole('link', { name: 'Explore QueroPresente!' }))
+      .toHaveAttribute('href', 'https://www.queropresente.app/')
+    expect(cards[1].querySelector('.gift-art')).toBeInTheDocument()
+    expect(cards[2]).toHaveClass('project-compact')
+    expect(within(cards[2] as HTMLElement).getByRole('heading', { name: 'HuhuGames' })).toBeInTheDocument()
+    expect(cards[2].querySelector('.project-art')).not.toBeInTheDocument()
+  })
+
   it('renders all project cards', () => {
     render(<ProjectsSection projects={mockProjects} />)
 
