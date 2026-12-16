@@ -12,7 +12,7 @@ export function ProjectCard({
   isVisible: boolean
 }) {
   const artwork =
-    project.id === 'proj-huhugames' ? 0 : project.id === 'proj-001' ? 1 : null
+    project.id === 'proj-005' ? 0 : project.id === 'proj-001' ? 1 : null
   return (
     <article
       className={`project-card ${index < 2 ? 'project-featured' : 'project-compact'}`}
@@ -29,14 +29,9 @@ export function ProjectCard({
             {project.type} / {project.year}
           </span>
           {artwork === 0 ? (
-            <div className="game-art" aria-hidden="true">
-              <span className="pixel-spark">
-                <SiteIcon name="asterisk" size={115} />
-              </span>
-              <strong>
-                huhu<span>games</span>
-              </strong>
-              <span className="game-orbit" />
+            <div className="shirt-art" aria-hidden="true">
+              <span className="shirt-shape"><span>10</span></span>
+              <strong>Camisa<span>pedia</span></strong>
             </div>
           ) : (
             <div className="gift-art" aria-hidden="true">
@@ -53,7 +48,7 @@ export function ProjectCard({
           )}
           <span className="art-footer">
             {artwork === 0
-              ? 'A little discovery. A lot of play.'
+              ? 'A world of football shirts.'
               : 'Good things are better shared.'}
             <ArrowUpRight size={22} />
           </span>

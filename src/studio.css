@@ -648,7 +648,7 @@ body {
   align-items: center;
   justify-content: space-between;
 }
-.game-art {
+.shirt-art {
   position: relative;
   display: flex;
   align-items: center;
@@ -659,35 +659,32 @@ body {
     transform 0.5s var(--ease-out),
     scale 0.5s var(--ease-out);
 }
-.game-art strong {
+.shirt-art strong {
   font-family: var(--font-display);
-  font-size: clamp(40px, 5.5vw, 78px);
+  font-size: clamp(32px, 4.3vw, 62px);
   line-height: 0.85;
   letter-spacing: -0.08em;
 }
-.game-art strong span {
+.shirt-art strong span {
   display: block;
   font-size: 0.65em;
   letter-spacing: -0.065em;
   margin-left: 6px;
 }
-.pixel-spark {
-  font-size: 115px;
-  line-height: 1;
+.shirt-shape {
+  width: clamp(80px, 10vw, 145px);
+  aspect-ratio: 1 / 1.1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: currentColor;
+  clip-path: polygon(25% 0, 39% 0, 43% 7%, 57% 7%, 61% 0, 75% 0, 100% 20%, 87% 40%, 78% 33%, 78% 100%, 22% 100%, 22% 33%, 13% 40%, 0 20%);
 }
-.pixel-spark svg {
-  width: 1em;
-  height: 1em;
-}
-.game-orbit {
-  position: absolute;
-  width: 140px;
-  height: 140px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  opacity: 0.3;
-  right: -55px;
-  top: -60px;
+.shirt-shape span {
+  color: var(--color-art-dark);
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 54px);
+  font-weight: 700;
 }
 .gift-art {
   position: relative;
@@ -727,13 +724,13 @@ body {
   transform: rotate(20deg);
   opacity: 0.2;
 }
-.project-art:focus-visible .game-art,
+.project-art:focus-visible .shirt-art,
 .project-art:focus-visible .gift-art {
   transform: rotate(0deg);
   scale: 1.035;
 }
 @media (hover: hover) and (pointer: fine) {
-  .project-art:hover .game-art,
+  .project-art:hover .shirt-art,
   .project-art:hover .gift-art {
     transform: rotate(0deg);
     scale: 1.035;
@@ -1312,11 +1309,8 @@ body {
     aspect-ratio: 1.25;
     padding: 22px;
   }
-  .game-art strong {
-    font-size: 65px;
-  }
-  .pixel-spark {
-    font-size: 90px;
+  .shirt-art strong {
+    font-size: clamp(32px, 9vw, 55px);
   }
   .gift-art strong {
     font-size: 55px;
@@ -1406,8 +1400,8 @@ body {
     animation: none !important;
     transition: none !important;
   }
-  .project-art:hover .game-art,
-  .project-art:focus-visible .game-art {
+  .project-art:hover .shirt-art,
+  .project-art:focus-visible .shirt-art {
     transform: rotate(-6deg) !important;
     scale: 1 !important;
   }
